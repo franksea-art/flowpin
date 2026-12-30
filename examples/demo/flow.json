@@ -1,0 +1,33 @@
+{
+  "flowId": "demo-onboarding",
+  "title": "Reading app onboarding (demo)",
+  "platform": "mobile",
+  "source": { "repo": "flowpin", "branch": "examples/demo" },
+  "summary": "First version: sign-up, interests, feed and sign-up errors",
+  "nodes": [
+    { "id": "welcome", "kind": "screen", "title": "Welcome", "description": "First launch, no account", "route": "/welcome", "codeRefs": ["src/screens/Welcome.tsx"], "image": { "path": "examples/demo/images/welcome.png" }, "imageDark": { "path": "examples/demo/images/welcome-dark.png" } },
+    { "id": "has-account", "kind": "decision", "title": "Has an account?" },
+    { "id": "signup", "kind": "screen", "title": "Sign up", "description": "Email and password", "route": "/signup", "codeRefs": ["src/screens/SignUp.tsx"], "image": { "path": "examples/demo/images/signup.png" }, "imageDark": { "path": "examples/demo/images/signup-dark.png" } },
+    { "id": "confirm-email", "kind": "external", "title": "Email with a code", "description": "A 6-digit code, expires in 10 minutes" },
+    { "id": "interests", "kind": "screen", "title": "Interests", "description": "Takes three topics, or the button does nothing", "route": "/interests", "codeRefs": ["src/screens/Interests.tsx"], "image": { "path": "examples/demo/images/interests.png" }, "imageDark": { "path": "examples/demo/images/interests-dark.png" } },
+    { "id": "feed", "kind": "screen", "title": "Feed", "description": "Picks based on the chosen topics", "state": "success", "route": "/", "codeRefs": ["src/screens/Feed.tsx"], "image": { "path": "examples/demo/images/feed.png" }, "imageDark": { "path": "examples/demo/images/feed-dark.png" } },
+    { "id": "email-taken", "kind": "screen", "title": "Email taken", "description": "Offers to sign in with this email", "state": "error", "route": "/signup", "codeRefs": ["src/screens/SignUp.tsx"], "image": { "path": "examples/demo/images/email-taken.png" }, "imageDark": { "path": "examples/demo/images/email-taken-dark.png" } },
+    { "id": "net-error", "kind": "screen", "title": "No connection", "description": "Nothing typed gets lost", "state": "error", "route": "/signup", "codeRefs": ["src/screens/NetworkError.tsx"], "image": { "path": "examples/demo/images/net-error.png" }, "imageDark": { "path": "examples/demo/images/net-error-dark.png" } },
+    { "id": "login", "kind": "note", "title": "Sign in", "description": "Not captured yet: reuses the sign-up form without interests" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "welcome", "to": "has-account", "label": "Tapped “Get started”", "hotspot": [6, 83, 88, 6] },
+    { "id": "e2", "from": "has-account", "to": "signup", "label": "No" },
+    { "id": "e3", "from": "signup", "to": "confirm-email", "label": "Tapped “Continue”", "hotspot": [6, 83, 88, 6] },
+    { "id": "e4", "from": "confirm-email", "to": "interests", "label": "Entered the code" },
+    { "id": "e5", "from": "interests", "to": "feed", "label": "Picked three topics", "hotspot": [6, 83, 88, 6] },
+    { "id": "e6", "from": "signup", "to": "email-taken", "label": "Email already used", "tone": "error" },
+    { "id": "e7", "from": "signup", "to": "net-error", "label": "Timeout", "tone": "error" },
+    { "id": "e8", "from": "net-error", "to": "signup", "label": "Tapped “Try again”", "hotspot": [6, 83, 88, 6] },
+    { "id": "e9", "from": "has-account", "to": "login", "label": "Yes" }
+  ],
+  "branches": [
+    { "id": "signup-errors", "from": "signup", "title": "Sign-up errors", "nodes": ["email-taken", "net-error"] },
+    { "id": "existing-user", "from": "has-account", "title": "Already has an account", "nodes": ["login"] }
+  ]
+}

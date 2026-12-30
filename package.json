@@ -1,0 +1,66 @@
+{
+  "name": "flowpin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local canvas of app flows: a coding agent publishes screens, you place pins, the comments go back to the agent over MCP",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/franksea-art/flowpin.git"
+  },
+  "type": "module",
+  "bin": {
+    "flowpin": "dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "skill"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "npm run build:server && npm run build:web && npm run build:share",
+    "build:server": "tsc -p tsconfig.json",
+    "build:web": "vite build --config web/vite.config.ts",
+    "build:share": "vite build --config web/vite.share.config.ts",
+    "dev:web": "vite build --watch --config web/vite.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json && tsc -p web/tsconfig.json",
+    "test": "vitest run",
+    "demo": "node examples/demo/publish.mjs",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "elkjs": "^0.12.2",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6",
+    "ws": "^8.23.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@tabler/icons-react": "^3.59.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@xyflow/react": "^13.1.0",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "lucide-react": "^1.92.0",
+    "motion": "^15.0.3",
+    "next-themes": "^0.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^4.1.12"
+  }
+}
