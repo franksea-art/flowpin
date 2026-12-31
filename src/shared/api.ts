@@ -20,6 +20,8 @@ export interface AppState {
   config: Config
   flows: FlowSummary[]
   agentWaiting: boolean
+  /** When an agent last took comments, answered one or published, ISO 8601. Not set: not since the server started. */
+  agentActedAt?: string
 }
 
 /** The data inside a shared file. The canvas in it works without a server and is view-only. */

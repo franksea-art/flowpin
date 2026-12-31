@@ -170,6 +170,29 @@ describe('publishing and waiting', () => {
     expect(body.pending).toBe(0)
   })
 
+  it('the canvas knows when an agent last did something, and a hook asking for comments isn’t that', async () => {
+    const { root, store, call } = await running()
+    const actedAt = async () => (await call('GET', 'state')).body.agentActedAt as string | undefined
+    await store.publish(await sampleFlow(root))
+    await store.createComment('onboarding', pin())
+    await call('POST', 'agent/comments')
+    await call('GET', 'agent/flows')
+    await store.sendAll('onboarding')
+    await call('POST', 'agent/comments', { acknowledge: false })
+    expect(await actedAt()).toBeUndefined()
+
+    const events: ServerEvent[] = []
+    store.events.on('change', (event) => events.push(event))
+    await call('POST', 'agent/comments')
+    const taken = await actedAt()
+    expect(taken).toBeDefined()
+    // Taken again, nothing changes in the comments, but the canvas has to hear that the agent is back.
+    events.length = 0
+    await call('POST', 'agent/comments', { status: 'acknowledged' })
+    expect(events).toEqual([{ type: 'agent', waiting: false }])
+    expect(Date.parse((await actedAt())!)).toBeGreaterThanOrEqual(Date.parse(taken!))
+  })
+
   it('wait returns an empty list on timeout', async () => {
     const { call } = await running()
     expect((await call('POST', 'agent/wait', { timeoutSec: 0.2 })).body).toEqual({ comments: [], approved: {}, pending: 0 })

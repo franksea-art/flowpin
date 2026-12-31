@@ -71,6 +71,7 @@ export function createMcpServer(options: McpOptions): McpServer {
       title: 'Pick up comments',
       description:
         'Returns the person’s comments right away, without waiting. By default the new ones (open); returned comments become acknowledged. ' +
+        'status acknowledged gives the ones handed over earlier: not answered yet, or waiting for the person’s answer to you. ' +
         'context.crop is the path to a crop of the screen with a circle or a frame: open it to see where the person pointed. ' +
         'approved lists the screens the person marked “Looks good”, by flow.',
       inputSchema: {

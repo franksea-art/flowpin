@@ -213,7 +213,7 @@ Every answer of every tool ends with the line `pending_comments: N`, so the agen
 | Counter in answers | `pending_comments: N` in every tool answer | Any MCP client |
 | CLI | `flowpin comments --open --json` for agents without MCP and for scripts | Any terminal |
 
-The canvas always shows whose turn it is: the agent is waiting for feedback, the comments are with the agent, or they are sent but nobody has picked them up yet. In the last case a ready-made phrase for the chat is right there.
+The canvas always shows whose turn it is: the agent is waiting for feedback, the comments are with the agent, or they are sent but nobody has picked them up yet. Where the agent won't go on by itself, a ready-made phrase for the chat is right there: nobody picked the comments up, the agent took them and has done nothing for 15 minutes ("No answer yet"), or every screen looks good and every comment is resolved.
 
 **Transport**
 

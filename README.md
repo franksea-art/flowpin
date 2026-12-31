@@ -7,6 +7,11 @@
 
 Your coding agent publishes the screens of your app as a flow on a canvas in the browser. You go through the flow the way your users will, place pins right on the screens and click “Send to agent”. Claude Code or Codex gets the comments, changes the code, replies in the threads and publishes the next iteration.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/canvas-dark.png">
+  <img src="docs/canvas-light.png" alt="The canvas with a sign-up flow: phone screens joined by arrows, numbered pins on them, and an open thread where the person asks for fewer fields and Claude Code answers that it’s fixed.">
+</picture>
+
 Everything is local: the data lives in `.flowpin/` in your repository, and the server listens only on `127.0.0.1`.
 
 > **Status:** early version, built for personal use. Developed and tested on macOS. Linux should work but hasn’t been tested. On Windows, `flowpin init` and waiting for comments probably won’t work yet.
@@ -57,8 +62,8 @@ Then restart the agent so it sees the new MCP server. On the first run Codex ask
 1. Tell the agent: “Capture the app screens and show the flow on Flowpin”. The canvas opens in the browser by itself.
 2. Press P to play the flow: it goes screen by screen, and you pick what the user does next. You can comment on a screen without stopping. Afterwards the canvas shows the path you took.
 3. Press C, click a place on a screen and write a comment, or drag to select an area. To comment on a whole screen, select it and use the field at the bottom of the Comments panel. Enter saves, Shift + Enter adds a line. If the column is too narrow, drag its left edge.
-4. If a screen is fine, press “Looks good” in the viewer. The canvas counts how many are left, and the agent knows to leave these screens alone. The mark comes off by itself when the screen changes.
-5. Click “Send to agent”, on the canvas or right in the viewer. The canvas shows whose turn it is: the agent is waiting for feedback, it has the comments, or it hasn’t picked them up yet. In the last case, copy the phrase for the chat.
+4. If a screen is fine, press “Looks good” in the viewer. The canvas counts how many are left, and the agent knows to leave these screens alone. The mark comes off by itself when the screen changes. When every screen has one and every comment is resolved, the canvas gives you a phrase for the chat: a mark alone doesn’t wake the agent.
+5. Click “Send to agent”, on the canvas or right in the viewer. The canvas shows whose turn it is: the agent is waiting for feedback, it has the comments, or it hasn’t picked them up yet. If the comments wait for the agent, or it took them and went silent, copy the phrase for the chat.
 6. The agent replies in the threads and publishes a new iteration, and the canvas tells you about it. Everything fixed is under “Waiting for you”: compare it, then resolve the thread and the next one opens, or send it back with a reply.
 
 The keys are the ones you know from Figma: ⇧1 shows the whole flow, ⇧2 the selected screen, + and − zoom, holding Space moves the canvas. ⌘K searches screens and comments, ? lists all the keys. Right-click a screen to copy it and paste it into Figma, or to download it as PNG.

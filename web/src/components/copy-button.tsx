@@ -41,7 +41,8 @@ export function CopyButton({ text, label = 'Copy', reveal = false }: CopyButtonP
           {result === 'copied' ? 'Copied' : result === 'failed' ? 'Couldn’t copy. Select the text' : label}
         </span>
       </Button>
-      {reveal && result === 'failed' && <span className="basis-full pr-2 pb-1 select-all">{text}</span>}
+      {/* No width of its own: a long text wraps under the row instead of stretching the plaque. */}
+      {reveal && result === 'failed' && <span className="w-0 min-w-full pr-2 pb-1 select-all">{text}</span>}
     </>
   )
 }

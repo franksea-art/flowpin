@@ -75,12 +75,19 @@ export async function startServer(options: { root: string; port: number; token: 
   const waiters = new Waiters(store)
   let port = options.port
   let lastOpened = 0
+  let agentActedAt: string | undefined
 
   const canvasUrl = (flowId?: string) => {
     const url = new URL(`http://127.0.0.1:${port}/`)
     url.searchParams.set('token', token)
     if (flowId) url.searchParams.set('flow', flowId)
     return url.href
+  }
+
+  /** Not every request counts: hooks of any chat in the project ask for comments too, on every message. */
+  const agentActed = () => {
+    agentActedAt = new Date().toISOString()
+    store.events.emit('change', { type: 'agent', waiting: waiters.waiting })
   }
 
   const routes: Route[] = [
@@ -95,6 +102,7 @@ export async function startServer(options: { root: string; port: number; token: 
         config: await store.config(),
         flows: await store.listFlows(),
         agentWaiting: waiters.waiting,
+        agentActedAt,
       }),
     ],
     ['GET', /^\/api\/flows\/([^/]+)\/iterations\/(\d+)$/, async ({ params }) => store.iteration(params[0]!, Number(params[1]))],
@@ -184,6 +192,7 @@ export async function startServer(options: { root: string; port: number; token: 
         const { flow, client } = await body(z.object({ flow: FlowInputSchema, client: AgentName }))
         const { openOnPublish } = await store.config()
         const result = await store.publish(flow, client)
+        agentActed()
         const url = canvasUrl(flow.flowId)
         // A tab doesn't connect instantly: several publishes in a row must not open a pile of them.
         if (openOnPublish && sockets.clients.size === 0 && Date.now() - lastOpened > 30_000) {
@@ -199,6 +208,7 @@ export async function startServer(options: { root: string; port: number; token: 
       async ({ body }) => {
         const { acknowledge, ...filter } = await body(TakeBody)
         const feedback = await store.feedback(filter, acknowledge)
+        if (acknowledge && feedback.comments.length > 0) agentActed()
         return { ...feedback, pending: await store.pendingCount() }
       },
     ],
@@ -217,6 +227,7 @@ export async function startServer(options: { root: string; port: number; token: 
         const feedback = await waiters.wait(flowId, timeoutSec * 1000, abort.signal)
         delivered = feedback.comments
         if (response.destroyed) await store.returnToOpen(delivered)
+        else if (delivered.length > 0) agentActed()
         return { ...feedback, pending: await store.pendingCount() }
       },
     ],
@@ -226,6 +237,7 @@ export async function startServer(options: { root: string; port: number; token: 
       async ({ params, body }) => {
         const { text, client } = await body(Text.extend({ client: AgentName }))
         const comment = await store.agentReply(params[0]!, text, client)
+        agentActed()
         return { comment, pending: await store.pendingCount() }
       },
     ],
@@ -242,6 +254,7 @@ export async function startServer(options: { root: string; port: number; token: 
           }),
         )
         const comment = await store.agentResolve(params[0]!, change, client)
+        agentActed()
         return { comment, pending: await store.pendingCount() }
       },
     ],

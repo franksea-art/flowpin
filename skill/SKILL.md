@@ -49,6 +49,10 @@ If you don't have the `flowpin` tools, don't start the server from the terminal 
 5. `approved` lists the screens the person marked "Looks good": don't change how they look unless a comment asks for it. If `publish_flow` returns `approvalLost`, your change reached screens the person had accepted: check that it was meant, and say so in `summary` if it was.
 6. Capture the changed screens again, publish a new iteration with the same `flowId` and wait again.
 
+If the person asks to go on with comments you don't remember, an earlier session took them and stopped: call `get_comments` with `status: "acknowledged"`. Leave the threads where the last word is the agent's: there it's the person's turn.
+
+If the person says every screen looks good, the flow is accepted: don't publish it again, go on with your task. If you don't know which flow it is, `get_comments` returns `approved` by flow.
+
 When asked to share a flow, run `flowpin export <flowId>`: it makes one view-only HTML file. To include comments, add `--comments`. The screens go into the file as they are: if they were captured in a real account, tell the person before it's sent.
 
 Only the person can resolve a thread. If `pending_comments: N` at the end of any answer is above zero, call `get_comments`.
